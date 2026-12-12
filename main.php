@@ -17,7 +17,7 @@ if (!$zbp->CheckRights($action)) {
     $zbp->ShowError(6);
     die();
 }
-if (!$zbp->CheckPlugin('adminfixedbar')) {
+if (!$zbp->CheckPlugin('exyone_adminfixedbar')) {
     $zbp->ShowError(48);
     die();
 }
@@ -27,7 +27,7 @@ require $blogpath . 'zb_system/admin/admin_header.php';
 require $blogpath . 'zb_system/admin/admin_top.php';
 
 $afb_info = array(
-    array('name' => '插件版本', 'value' => adminfixedbar_asset_version()),
+    array('name' => '插件版本', 'value' => exyone_adminfixedbar_asset_version()),
     array('name' => '功能', 'value' => '后台顶栏与左侧边栏固定在视口内，不随页面滚动滑出屏幕'),
     array('name' => '实现方式', 'value' => 'Filter_Plugin_Admin_Header 注入一个 JS，动态测量尺寸并钉住元素、补偿内容区占位'),
     array('name' => '兼容性', 'value' => '官方后台原生样式；与 AdminUI Plus 等后台美化插件可叠加使用'),

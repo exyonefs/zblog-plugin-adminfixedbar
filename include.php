@@ -9,46 +9,46 @@
  * 由脚本完成顶栏与左侧边栏的固定与占位补偿，不修改 Z-BlogPHP 系统文件。
  */
 
-RegisterPlugin('adminfixedbar', 'ActivePlugin_adminfixedbar');
+RegisterPlugin('exyone_adminfixedbar', 'ActivePlugin_exyone_adminfixedbar');
 
 /**
  * 资源版本号：文件修改时间优先，保证更新后浏览器缓存立即失效
  */
-function adminfixedbar_asset_version()
+function exyone_adminfixedbar_asset_version()
 {
-    $file = dirname(__FILE__) . '/assets/js/adminfixedbar.js';
+    $file = dirname(__FILE__) . '/assets/js/exyone-adminfixedbar.js';
     $modified = @filemtime($file);
 
     return $modified ? (string) $modified : '1.0.0';
 }
 
-function ActivePlugin_adminfixedbar()
+function ActivePlugin_exyone_adminfixedbar()
 {
-    Add_Filter_Plugin('Filter_Plugin_Admin_Header', 'adminfixedbar_inject');
+    Add_Filter_Plugin('Filter_Plugin_Admin_Header', 'exyone_adminfixedbar_inject');
 }
 
 /**
  * 注入脚本：defer 加载，DOM 就绪后自动执行
  */
-function adminfixedbar_inject()
+function exyone_adminfixedbar_inject()
 {
     global $zbp;
 
-    $src = rtrim($zbp->host, '/') . '/zb_users/plugin/adminfixedbar/assets/js/adminfixedbar.js?v=' . adminfixedbar_asset_version();
-    echo '<script defer id="adminfixedbar-js" src="' . htmlspecialchars($src, ENT_QUOTES, 'UTF-8') . '"></script>' . "\r\n";
+    $src = rtrim($zbp->host, '/') . '/zb_users/plugin/exyone_adminfixedbar/assets/js/exyone-adminfixedbar.js?v=' . exyone_adminfixedbar_asset_version();
+    echo '<script defer id="exyone-adminfixedbar-js" src="' . htmlspecialchars($src, ENT_QUOTES, 'UTF-8') . '"></script>' . "\r\n";
 }
 
-function InstallPlugin_adminfixedbar()
+function InstallPlugin_exyone_adminfixedbar()
 {
     /* 纯前端注入插件：不写配置、不建数据表 */
 }
 
-function UninstallPlugin_adminfixedbar()
+function UninstallPlugin_exyone_adminfixedbar()
 {
     /* 卸载即停用注入，无任何残留 */
 }
 
-function UpdatePlugin_adminfixedbar()
+function UpdatePlugin_exyone_adminfixedbar()
 {
     /* 升级无需数据迁移 */
 }

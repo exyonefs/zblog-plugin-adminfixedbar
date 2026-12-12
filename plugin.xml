@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <plugin version="php">
-<id>adminfixedbar</id>
+<id>exyone_adminfixedbar</id>
 <name>后台固定导航（AdminFixedBar）</name>
 <url>https://blog.exyon.ee/</url>
 <note>顶栏与左侧栏固定 | 不随页面滚动 | 兼容官方后台与 AdminUI Plus</note>

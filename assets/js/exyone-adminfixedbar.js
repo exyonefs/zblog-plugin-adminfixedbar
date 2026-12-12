@@ -2,7 +2,6 @@
  * AdminFixedBar —— 后台顶栏与左侧边栏固定
  *
  * 作者：exyone（https://blog.exyon.ee/）
- * 命名说明：采用 fixed（固定）而非 fix（修复），准确表达"钉在视口内"的语义。
  *
  * 原理：官方后台的 .header 是 position:relative（随文档滚动滑出屏幕），
  * .left 是 position:absolute。本脚本注入一段样式并通过 JS 实时测量
@@ -15,12 +14,12 @@
 (function () {
   'use strict';
 
-  if (window.__ADMINFIXEDBAR__) {
+  if (window.__EXYONE_ADMINFIXEDBAR__) {
     return;
   }
-  window.__ADMINFIXEDBAR__ = true;
+  window.__EXYONE_ADMINFIXEDBAR__ = true;
 
-  var STYLE_ID = 'adminfixedbar-style';
+  var STYLE_ID = 'exyone-adminfixedbar-style';
 
   /**
    * 注入的固定布局样式。
